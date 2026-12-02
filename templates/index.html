@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>閉ざされた研究室</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🔐 閉ざされた研究室</h1>
+    <p>研究室を探索して脱出しよう。</p>
+
+    <div class="room">
+        <img src="{{ url_for('static', filename='images/room.png') }}"
+             alt="研究室の背景">
+
+        {% if not state.cleared %}
+        <form method="POST">
+            <button class="spot desk" name="action" value="desk"
+                    aria-label="机を調べる"></button>
+            <button class="spot shelf" name="action" value="shelf"
+                    aria-label="本棚を調べる"></button>
+            <button class="spot computer" name="action" value="computer"
+                    aria-label="コンピューターを調べる"></button>
+            <button class="spot door" name="action" value="door"
+                    aria-label="出口を調べる"></button>
+        </form>
+        {% endif %}
+    </div>
+
+    <section class="panel">
+        <h2>📖 調査結果</h2>
+        <p class="message">{{ message }}</p>
+
+        <h2>🎒 所持品</h2>
+        {% if items %}
+            {% for item in items %}
+                <div class="item">{{ item }}</div>
+            {% endfor %}
+        {% else %}
+            <p>まだ何も持っていません。</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>💻 暗証番号入力</h2>
+        <form method="POST" class="password-form">
+            <input type="hidden" name="action" value="password">
+            <input type="text" name="code"
+                   placeholder="3桁の番号" maxlength="3"
+                   inputmode="numeric">
+            <button type="submit">ロック解除</button>
+        </form>
+    </section>
+
+    <form method="POST">
+        <button class="reset" name="action" value="reset">
+            🔄 最初からやり直す
+        </button>
+    </form>
+
+    {% if state.cleared %}
+        <div class="clear">
+            🎉 GAME CLEAR!
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
